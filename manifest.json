@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Atlas",
+  "short_name": "Tab Atlas",
+  "version": "1.0.0",
+  "description": "A working index of every tab: copy URLs as a tree, clear duplicates, unload idle tabs, and audit cookies.",
+  "minimum_chrome_version": "121",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3spo4gJx5u04tzkNWgY/kIin/Hpk9OrlXvA6Rmwjzpi1xjR5DSv+VfpGRJEF+HXGQGtAVAXgWduhe+UXswLoPeqS7N8z8jRrtp9+sTApxXEtklwZbnB6HGJS4Gym425mTjfu4a0d5pReCxEnPH5A3Y/ajrc0pgcUH4Uq+F7rui0ZG01X4l2b0Y3RplxEIdDWhokOzYCCZAuzzPdOiR82Ty2vPNh2qaMP9RLpyuOkuhoaITlGnJzGZLr1amZY/aHG1WCCE89xN4p1gAsUkvHQWT5UaWZoG784YbqqkZjPiI4GAoPVZwBsCNpf+GSy1fNoKRSHwFyOO+zJnOz9z2f1FwIDAQAB",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "alarms",
+    "favicon",
+    "cookies",
+    "clipboardWrite",
+    "offscreen",
+    "sidePanel"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Tab Atlas",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "options_ui": {
+    "page": "index.html#/settings",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "copy-all-urls": {
+      "suggested_key": { "default": "Alt+Shift+C" },
+      "description": "Copy every open tab URL"
+    },
+    "close-duplicates": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Close duplicate tabs"
+    },
+    "unload-idle": {
+      "suggested_key": { "default": "Alt+Shift+U" },
+      "description": "Unload idle tabs"
+    }
+  }
+}

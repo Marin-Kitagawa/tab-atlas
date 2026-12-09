@@ -1,0 +1,8 @@
+# Local development
+.taste-skill/
+docs/*.jpg
+*.log
+
+# Never commit the private half of the manifest key
+tools/private-key.pem
+tools/public-key.txt
