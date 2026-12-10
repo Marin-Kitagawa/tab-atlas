@@ -7,15 +7,44 @@ const UNITS = {
   arrow: '↳ ',
 };
 
+const LIST_FORMATS = new Set(['markdown', 'org', 'asciidoc']);
+
+const cleanText = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+
+const titleFor = (title, format) => {
+  const clean = cleanText(title);
+  if (format === 'markdown' || format === 'org') return clean.replace(/([[\]])/g, '\\$1');
+  if (format === 'asciidoc') return clean.replace(/([[\]])/g, '\\$1');
+  return clean;
+};
+
+const linkFor = (tab, format) => {
+  const title = titleFor(tab.title || tab.url, format);
+  const url = String(tab.url || '');
+  if (format === 'org') return `[[${url}][${title}]]`;
+  if (format === 'asciidoc') return `${url}[${title}]`;
+  const href = /[)\s]/.test(url) ? `<${url}>` : url;
+  return `[${title}](${href})`;
+};
+
 const lineFor = (tab, format) => {
   switch (format) {
     case 'titles':
       return `${tab.title || tab.url} · ${tab.url}`;
     case 'markdown':
-      return `[${String(tab.title || tab.url).replace(/[[\]]/g, '')}](${tab.url})`;
+    case 'org':
+    case 'asciidoc':
+      return linkFor(tab, format);
     default:
       return tab.url;
   }
+};
+
+const headingFor = (label, format) => {
+  if (format === 'markdown') return `## ${label}`;
+  if (format === 'org') return `* ${label}`;
+  if (format === 'asciidoc') return `== ${label}`;
+  return label;
 };
 
 const escapeCsv = (value) => {
@@ -60,27 +89,31 @@ export function formatTabs(groups, { format = 'urls', indent = '2', headings = t
     return { text, count, chars: text.length };
   }
 
-  const unit = format === 'markdown' ? '  ' : UNITS[indent] || '  ';
+  const listy = LIST_FORMATS.has(format);
+  const unit = listy ? '  ' : UNITS[indent] || '  ';
   const blocks = [];
 
   for (const g of list) {
     const lines = [];
-    const named = headings && g.label && (format === 'markdown' || list.length > 1);
-    if (named) lines.push(format === 'markdown' ? `## ${g.label}` : g.label);
+    const named = headings && g.label;
+    if (named) {
+      lines.push(headingFor(g.label, format));
+      lines.push('');
+    }
+
     for (const { tab, depth } of g.rows) {
-      const prefix = unit.repeat(depth);
-      if (format === 'markdown') {
-        const bulletDepth = named ? depth + 1 : depth;
-        lines.push(`${unit.repeat(bulletDepth)}- ${lineFor(tab, format)}`);
+      if (format === 'markdown' || format === 'org') {
+        lines.push(`${unit.repeat(depth)}- ${lineFor(tab, format)}`);
+      } else if (format === 'asciidoc') {
+        lines.push(`${'*'.repeat(depth + 1)} ${lineFor(tab, format)}`);
       } else {
-        lines.push(prefix + lineFor(tab, format));
+        lines.push(unit.repeat(depth) + lineFor(tab, format));
       }
       count += 1;
     }
     blocks.push(lines.join('\n'));
   }
 
-  text = blocks.join(format === 'markdown' ? '\n\n' : '\n\n');
-  if (format === 'markdown' && headings) text = text.replace(/^## /gm, '## ');
+  text = blocks.join('\n\n');
   return { text, count, chars: text.length };
 }

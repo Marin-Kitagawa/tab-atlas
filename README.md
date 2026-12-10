@@ -14,8 +14,8 @@ not looked at in a while, and audits the cookies those tabs have left behind.
 - A live **copy preview** shows the exact text that will land on the clipboard.
 - Group by **tree**, **domain**, **container**, or **window**; sort by browser order,
   recency, idleness, title, or domain.
-- Formats: plain URLs, titles + URLs, Markdown, CSV, JSON. Indentation is configurable
-  (2 spaces, 4 spaces, tabs, or arrows).
+- Formats: plain URLs, titles + URLs, Markdown, Org mode, AsciiDoc, CSV, JSON.
+  Indentation is configurable (2 spaces, 4 spaces, tabs, or arrows).
 - Copy one row, one group, or the whole filtered list. Every URL is exactly what the
   browser reports.
 

@@ -118,7 +118,15 @@ const scopePhrase = () => {
   return state.cookieScope === 'open' ? 'the open tabs' : 'the whole browser';
 };
 
-const formatLabels = { urls: 'URLs', titles: 'Titles + URLs', markdown: 'Markdown', csv: 'CSV', json: 'JSON' };
+const formatLabels = {
+  urls: 'URLs',
+  titles: 'Titles + URLs',
+  markdown: 'Markdown',
+  org: 'Org mode',
+  asciidoc: 'AsciiDoc',
+  csv: 'CSV',
+  json: 'JSON',
+};
 
 function flash(text, kind = 'ok') {
   state.status = { text, kind, at: Date.now() };
@@ -1225,7 +1233,7 @@ function renderSettings() {
           ]
             .map(([id, label]) => `<option value="${id}"${s.indent === id ? ' selected' : ''}>${label}</option>`)
             .join('')}</select>
-          <span class="field-help">Used by URLs, titles and markdown.</span>
+          <span class="field-help">Applied to URLs, titles and nested lists.</span>
         </div>
         ${switchRow('headings', 'Group headings', 'Write the domain or window name above each group.')}
         <div class="settings-preview" aria-label="Copy preview">${esc(sample || 'Open a few tabs to see a preview.')}</div>
